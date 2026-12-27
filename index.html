@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anadolu Sofrası – Menü</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#111317; --card:#1c2028; --card2:#222733; --text:#f2efe9;
+    --muted:#a8a29e; --gold:#d9a441; --orange:#f97316; --green:#22c55e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(circle at top,#1d222b,#0d0f12 70%);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;padding-bottom:40px}
+  header{text-align:center;padding:48px 20px 28px}
+  h1{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,52px);color:#f6e7c8;letter-spacing:.5px}
+  .sub{color:var(--muted);margin-top:8px;font-size:16px}
+  .hero-btns{display:flex;gap:12px;justify-content:center;margin:22px 0 14px;flex-wrap:wrap}
+  .btn{border:none;border-radius:10px;padding:12px 22px;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;display:inline-block}
+  .btn-orange{background:var(--orange);color:#111}
+  .btn-green{background:var(--green);color:#06210f}
+  .meta{color:#c7c2ba;font-size:14px;margin-top:6px}
+  .tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:18px 16px;border-top:1px solid #2a2f3a;border-bottom:1px solid #2a2f3a;background:#14171c}
+  .tab{background:transparent;color:#cfcac2;border:1px solid transparent;padding:9px 18px;border-radius:8px;cursor:pointer;font-weight:500;font-size:14px}
+  .tab.active{background:#3a2416;color:#ff8a3d;border-color:#f97316}
+  .grid{max-width:1100px;margin:26px auto;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;perspective:900px}
+  .card{background:linear-gradient(145deg,var(--card),var(--card2));border:1px solid #2e3442;border-radius:16px;padding:18px;transition:transform .25s ease, box-shadow .25s ease;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  .card:hover{transform:rotateX(4deg) rotateY(-4deg) translateY(-4px);box-shadow:0 14px 28px rgba(0,0,0,.55)}
+  .card.featured{grid-column:span 2;border-color:#d9a441}
+  @media(max-width:640px){.card.featured{grid-column:span 1}}
+  .thumb{height:110px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:46px;margin-bottom:14px;background:linear-gradient(135deg,#3b2a1e,#1f2937)}
+  .card.featured .thumb{height:150px;font-size:64px;background:linear-gradient(135deg,#4a2c1a,#273040)}
+  .card h3{font-family:'Playfair Display',serif;font-size:21px;color:#fff3e0}
+  .card p{color:var(--muted);font-size:14px;margin:8px 0 12px;line-height:1.45}
+  .price{color:#ff8a3d;font-weight:700;font-size:18px}
+  .badge{display:inline-block;margin-left:8px;font-size:11px;padding:3px 8px;border-radius:99px;background:#3a2416;color:#ffb07a;border:1px solid #f97316;vertical-align:middle}
+  footer{max-width:1100px;margin:40px auto 0;padding:26px 20px;border-top:1px solid #2a2f3a;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;font-size:14px;color:#c7c2ba}
+  footer h4{color:#fff;margin-bottom:8px;font-size:15px}
+  footer a{color:#ffb07a;text-decoration:none;display:block;margin-bottom:4px}
+  .note{max-width:1100px;margin:12px auto 0;padding:0 20px;color:#8f8a83;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Anadolu Sofrası</h1>
+  <p class="sub">Kimlikli Anadolu Mutfağı • Dijital Menü</p>
+  <div class="hero-btns">
+    <a href="tel:+903325551212" class="btn btn-orange">Rezervasyon</a>
+    <a href="https://wa.me/903325551212" target="_blank" class="btn btn-green">WhatsApp Sipariş</a>
+  </div>
+  <p class="meta">Çalışma saatleri: Pz–Pt 12:00–23:00 | Adres: Konya, XY Cad. No:5</p>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-filter="all">Tümü</button>
+  <button class="tab" data-filter="baslangic">Başlangıçlar</button>
+  <button class="tab" data-filter="ana">Ana Yemekler</button>
+  <button class="tab" data-filter="tatli">Tatlılar</button>
+  <button class="tab" data-filter="icecek">İçecekler</button>
+</nav>
+
+<main class="grid" id="menu">
+  <article class="card featured" data-cat="ana">
+    <div class="thumb">🥩</div>
+    <h3>Adana Kebap <span class="badge">Şefin Seçimi</span></h3>
+    <p>Ahşap ocakta pişirilmiş kıyma kebabı, domates, piyaz, seçilmiş baharatlar.</p>
+    <div class="price">₺650</div>
+  </article>
+  <article class="card" data-cat="baslangic">
+    <div class="thumb">🥟</div>
+    <h3>İçli Köfte</h3>
+    <p>El açması içli köfte, cevizli sos, ezme, piyaz.</p>
+    <div class="price">₺240</div>
+  </article>
+  <article class="card" data-cat="ana">
+    <div class="thumb">🐟</div>
+    <h3>Taze Balık Izgara</h3>
+    <p>Günlük taze balık, ızgara zeytinyağlı ve limonlu.</p>
+    <div class="price">₺980</div>
+  </article>
+  <article class="card" data-cat="ana">
+    <div class="thumb">🥣</div>
+    <h3>Mantı</h3>
+    <p>El yapımı mantı, yoğurt ve tereyağlı sos.</p>
+    <div class="price">₺290</div>
+  </article>
+  <article class="card" data-cat="baslangic">
+    <div class="thumb">🥗</div>
+    <h3>Sultan Salatası</h3>
+    <p>Taze meyve, peynir ve bal eşliğinde özel salata.</p>
+    <div class="price">₺450</div>
+  </article>
+  <article class="card" data-cat="tatli">
+    <div class="thumb">🍰</div>
+    <h3>Ev Yapımı Baklava</h3>
+    <p>Fıstıklı, şerbetli klasik baklava, kaymak eşliğinde.</p>
+    <div class="price">₺380</div>
+  </article>
+  <article class="card" data-cat="icecek">
+    <div class="thumb">🥛</div>
+    <h3>Ayran</h3>
+    <p>Geleneksel köy ayranı, buz gibi servis.</p>
+    <div class="price">₺85</div>
+  </article>
+  <article class="card" data-cat="icecek">
+    <div class="thumb">🥤</div>
+    <h3>Şalgam</h3>
+    <p>Adana usulü acılı/az acılı fermente şalgam suyu.</p>
+    <div class="price">₺90</div>
+  </article>
+</main>
+
+<footer>
+  <div>
+    <h4>Anadolu Sofrası</h4>
+    <p>Konya, XY Cad. No:5</p>
+    <p>Telefon: +90 332 555 12 12</p>
+    <p>Instagram: @anadolusofrasi</p>
+  </div>
+  <div>
+    <h4>İletişim & Menü</h4>
+    <a class="btn btn-green" style="display:inline-block;margin-bottom:8px" href="https://wa.me/903325551212" target="_blank">WhatsApp Menü</a>
+    <p>QR Menü: https://anadolusofrasi.com/menu</p>
+  </div>
+  <div>
+    <h4>Hukuki</h4>
+    <a href="../legal/aydinlatma-metni.md">Aydınlatma</a>
+    <a href="../legal/gizlilik-politikasi.md">Gizlilik</a>
+    <a href="../legal/cerez-politikasi.md">Çerez</a>
+    <a href="../legal/sorumluluk-reddi.md">Sorumluluk Reddi</a>
+  </div>
+</footer>
+<p class="note">Bilgilendirme amaçlıdır — kesin fiyat/menü için işletmeyle iletişime geçin.</p>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const cards = document.querySelectorAll('.card');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const filter = tab.dataset.filter;
+
+      cards.forEach(card => {
+        if (filter === 'all' || card.dataset.cat === filter) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>
